@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  /* Kerala design system — blueprint section 8 */
+  --color-coconut-50: #eef6f2;
+  --color-coconut-100: #d3e9de;
+  --color-coconut-300: #7fb89c;
+  --color-coconut-500: #0d8b73; /* backwater teal */
+  --color-coconut-700: #0b6b4a; /* primary */
+  --color-coconut-900: #063b2c; /* deep — nav/headings */
+
+  --color-gold-300: #ecca87;
+  --color-gold-500: #d9a441; /* muted gold */
+  --color-gold-700: #a97c26;
+
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fff8ea; /* hero surfaces */
+  --color-cream-200: #f6ecd6;
+
+  --color-danger-500: #b63a3a; /* restrained red */
+  --color-danger-100: #f6e3e1;
+
+  --color-ink-900: #10201a;
+  --color-ink-700: #35473f;
+  --color-ink-400: #6c7d75;
+
+  --font-display: "Fraunces", "Noto Serif Malayalam", ui-serif, Georgia, serif;
+  --font-body: "Inter", "Noto Sans Malayalam", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px -12px rgba(6, 59, 44, 0.25);
+  --shadow-soft-lg: 0 20px 45px -20px rgba(6, 59, 44, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink-900);
+  background-color: var(--color-cream-50);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.kerala-card {
+  background: white;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-cream-200) 25%, var(--color-coconut-100) 37%, var(--color-cream-200) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: var(--radius-card);
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
